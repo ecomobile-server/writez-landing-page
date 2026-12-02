@@ -1,0 +1,18 @@
+:root { --bg: #fffcf8; --text: #171615; --muted: #5c554b; --line: #e8dfd1; --accent: #a9482b; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--bg); font: 400 17px/1.75 Merriweather, Georgia, "Times New Roman", serif; -webkit-font-smoothing: antialiased; }
+main { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 56px 0 88px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+.back { font: 500 14px Roboto, system-ui, sans-serif; text-decoration: none; }
+h1 { margin: 24px 0 8px; font-size: clamp(30px, 6vw, 40px); line-height: 1.2; }
+h2 { margin: 40px 0 10px; font-size: 22px; line-height: 1.35; }
+.updated { margin: 0 0 28px; color: var(--muted); font: 400 14px Roboto, system-ui, sans-serif; }
+p, li { color: var(--text); }
+ul { padding-left: 22px; }
+li { margin: 6px 0; }
+.box { margin: 24px 0; padding: 18px 22px; background: #f8f1e6; border: 1px solid var(--line); border-radius: 12px; }
+.box p { margin: 0; }
+table { width: 100%; margin: 16px 0; border-collapse: collapse; font: 400 15px/1.55 Roboto, system-ui, sans-serif; }
+th, td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: #f8f1e6; font-weight: 600; }
+@media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border-top: 0; } tr { margin-bottom: 12px; border-top: 1px solid var(--line); } }

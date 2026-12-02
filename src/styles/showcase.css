@@ -1,0 +1,193 @@
+/* ───────── Sync stage: one line travels phone → web → tablet ─────────
+   A 6 s loop: the line is typed on the phone, a dot carries it along the
+   dashed path (SVG in index.html), it lands on the laptop, then the tablet. */
+
+.sync-stage {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  height: 360px;
+  margin-top: 56px;
+}
+.sync-path {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  overflow: visible;
+}
+.sync-path path {
+  fill: none;
+  stroke: var(--accent-text);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 8;
+  stroke-linecap: round;
+}
+.sync-path circle {
+  fill: var(--cta);
+  stroke: none;
+}
+
+.sync-device {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: wz-float 7s ease-in-out infinite;
+}
+.sync-screen {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border: 6px solid var(--text);
+  text-align: left;
+}
+.sync-screen strong { font: 400 12px/1.3 var(--serif); }
+.sync-screen > span { color: var(--text); font: 400 8.5px/1.7 var(--serif); }
+.sync-screen small {
+  margin-top: auto;
+  color: var(--muted-2);
+  font: 400 9px var(--sans);
+}
+
+.sync-phone { left: 6%; width: 120px; --r: -4deg; }
+.sync-phone .sync-screen {
+  width: 108px;
+  height: 200px;
+  padding: 20px 12px;
+  border-radius: 22px;
+}
+
+.sync-laptop {
+  left: 50%;
+  bottom: 10px;
+  width: 340px;
+  margin-left: -170px;
+  animation-delay: -2s;
+}
+.sync-laptop .sync-screen {
+  width: 300px;
+  height: 190px;
+  padding: 26px 34px;
+  border-width: 8px;
+  border-radius: 12px 12px 0 0;
+}
+.sync-laptop .sync-screen strong { font-size: 20px; }
+.sync-laptop .sync-screen > span { font-size: 10.5px; line-height: 1.8; }
+.sync-laptop-base {
+  width: 340px;
+  height: 12px;
+  background: #3a332e;
+  border-radius: 0 0 10px 10px;
+}
+
+.sync-tablet {
+  right: 6%;
+  width: 170px;
+  --r: 4deg;
+  animation-delay: -4s;
+}
+.sync-tablet .sync-screen {
+  width: 160px;
+  height: 210px;
+  padding: 22px 16px;
+  border-width: 7px;
+  border-radius: 16px;
+}
+.sync-tablet .sync-screen strong { font-size: 14px; }
+.sync-tablet .sync-screen > span { font-size: 9.5px; line-height: 1.8; }
+
+.sync-typed {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  animation: wz-type 6s steps(18, end) infinite;
+}
+.sync-land { border-radius: 3px; animation: wz-land-2 6s linear infinite; }
+.sync-land-3 { animation-name: wz-land-3; }
+
+@keyframes wz-type {
+  0% { max-width: 0; }
+  22%, 90% { max-width: 140px; }
+  100% { max-width: 0; }
+}
+@keyframes wz-land-2 {
+  0%, 42% { opacity: 0; background-color: rgba(251, 233, 221, 0); }
+  47% { opacity: 1; background-color: var(--peach); }
+  68% { background-color: rgba(251, 233, 221, 0); }
+  92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes wz-land-3 {
+  0%, 70% { opacity: 0; background-color: rgba(251, 233, 221, 0); }
+  75% { opacity: 1; background-color: var(--peach); }
+  90% { opacity: 1; background-color: rgba(251, 233, 221, 0); }
+  96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  .sync-stage { height: 300px; margin-top: 32px; }
+  .sync-path { height: 160px; }
+  .sync-device { zoom: 0.8; }
+  .sync-laptop { bottom: 12px; }
+  .sync-captions p { font-size: 16px; }
+}
+
+@media (max-width: 760px) {
+  .sync-stage {
+    display: flex;
+    height: auto;
+    margin-top: 12px;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .sync-path { display: none; }
+  .sync-device { position: static; width: auto; margin: 0; animation: none; }
+  .sync-screen { gap: 4px; overflow: hidden; }
+  .sync-screen strong { font-size: 7px; }
+  .sync-screen > span { font-size: 6px; line-height: 1.6; }
+  .sync-screen small { font-size: 5.5px; }
+  .sync-phone .sync-screen {
+    width: 58px;
+    height: 106px;
+    padding: 10px 6px;
+    border-width: 4px;
+    border-radius: 13px;
+  }
+  .sync-laptop .sync-screen {
+    width: 160px;
+    height: 100px;
+    padding: 12px 14px;
+    border-width: 5px;
+    border-radius: 8px 8px 0 0;
+  }
+  .sync-laptop .sync-screen strong { font-size: 10px; }
+  .sync-laptop .sync-screen > span { font-size: 6.5px; line-height: 1.7; }
+  .sync-laptop-base { width: 178px; height: 7px; border-radius: 0 0 6px 6px; }
+  .sync-tablet .sync-screen {
+    width: 80px;
+    height: 110px;
+    padding: 10px 7px;
+    border-width: 4px;
+    border-radius: 10px;
+  }
+  .sync-tablet .sync-screen strong { font-size: 7.5px; }
+  .sync-tablet .sync-screen > span { font-size: 6px; }
+  .sync-captions { flex-direction: column; gap: 6px; text-align: left; }
+  .sync-captions p { flex: none; font-size: 13px; line-height: 1.5; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sync-typed { max-width: none; animation: none; }
+  .sync-land { opacity: 1; animation: none; }
+  .sync-device { animation: none; }
+  .sync-path circle { display: none; }
+}

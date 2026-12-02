@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="description"
+      content="A preview of Writez for Web: write in your browser, stay in sync across web, mobile and tablet, and publish a chapter as a page anyone can read."
+    />
+    <meta name="theme-color" content="#fffcf8" />
+    <title>Writez for Web — Interactive Preview</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Merriweather:ital,wght@0,300..900;1,300..900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#write">Skip to the editor</a>
+
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href="#top" aria-label="Writez home">Writez<span aria-hidden="true">.</span></a>
+        <nav class="header-nav" aria-label="Sections">
+          <a href="#write">Write</a>
+          <a href="#sync">Sync</a>
+          <a href="#publish">Publish</a>
+          <a href="#roadmap">What’s coming</a>
+        </nav>
+        <a class="button button-dark button-small header-cta" href="#write">Start writing</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <p class="hero-kicker hero-in">Writez for Web, coming soon</p>
+          <h1 id="hero-title" class="hero-in">Write here.<br /><em>Continue <span class="hero-tail"><span data-typed>anywhere.</span><span class="caret" aria-hidden="true"></span></span></em></h1>
+          <p class="hero-description hero-in">
+            For people who can’t stop writing. Draft in a big, quiet editor in your browser, carry every word to your phone
+            and tablet, and publish a finished chapter as a page readers open with one link.
+          </p>
+          <div class="hero-in">
+            <a class="button button-primary button-large" href="#write">Start writing now
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="write-section" id="write" aria-label="Try the editor">
+          <div class="cz" id="composer" data-mode="plain">
+            <div class="cz-bar">
+              <div class="cz-status">
+                <span class="cz-status-dot" aria-hidden="true"></span>
+                <span class="cz-status-text" id="czStatus">Saved in this tab</span>
+              </div>
+              <div class="cz-actions">
+                <button type="button" class="cz-ghost cz-side-toggle" id="czSideToggle" aria-label="Chapters" title="Chapters" aria-expanded="false" aria-controls="czSide">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg><span class="cz-side-toggle-text">Chapters</span><span class="cz-side-toggle-count" id="czChapterBadge" aria-hidden="true">1</span>
+                </button>
+                <div class="cz-switch" id="czSwitch" role="radiogroup" aria-label="Writing format">
+                  <button type="button" role="radio" aria-checked="true" data-mode="plain">Plain text</button>
+                  <button type="button" role="radio" aria-checked="false" data-mode="markdown" tabindex="-1">Markdown</button>
+                </div>
+                <button type="button" class="cz-ghost cz-preview-btn" id="czPreview" aria-pressed="true" aria-label="Preview" title="Preview" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg><span class="cz-preview-text">Preview</span></button>
+                <button type="button" class="cz-ghost cz-icon-btn" id="czFullscreen" aria-pressed="false" aria-label="Full screen" title="Full screen">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                </button>
+                <button type="button" class="cz-save" id="czSave" title="Save (⌘S)">Save</button>
+              </div>
+            </div>
+
+            <div class="cz-body">
+            <aside class="cz-side" id="czSide" aria-label="Chapters">
+              <div class="cz-side-head">
+                <svg class="cz-side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z" /><path d="M4 19a2 2 0 0 1 2-2h13" /></svg>
+                <span class="cz-side-title">Chapters</span>
+                <span class="cz-side-count" id="czChapterCount">1</span>
+                <button type="button" class="cz-side-close" id="czSideClose" aria-label="Hide chapters" title="Hide chapters" aria-controls="czSide">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9 5v14" /><path d="m16 10-2 2 2 2" /></svg>
+                </button>
+              </div>
+              <button type="button" class="cz-section-toggle" aria-expanded="true" aria-controls="czChapterGroup" id="czChaptersLabel">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>My chapters
+              </button>
+              <div class="cz-group" id="czChapterGroup">
+                <ol class="cz-chapters" id="czChapters" aria-labelledby="czChaptersLabel"></ol>
+                <button type="button" class="cz-add" id="czAddChapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>New chapter</button>
+                <p class="cz-side-hint">Double-click to rename, drag to reorder.</p>
+              </div>
+              <button type="button" class="cz-section-toggle" aria-expanded="true" aria-controls="czOutlineGroup" id="czOutlineLabel">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>Outline
+              </button>
+              <div class="cz-group" id="czOutlineGroup">
+                <ol class="cz-outline" id="czOutline" aria-labelledby="czOutlineLabel"></ol>
+                <p class="cz-side-hint" id="czOutlineEmpty">Headings you add appear here.</p>
+              </div>
+            </aside>
+
+            <div class="cz-main">
+            <div class="cz-pinned" aria-hidden="true"><button type="button" class="cz-pinned-title" id="czPinned" tabindex="-1">Untitled chapter</button></div>
+            <div class="cz-page" id="czPage">
+              <div class="cz-doc">
+                <label class="sr-only" for="czTitle">Chapter title</label>
+                <input class="cz-title" id="czTitle" placeholder="Untitled Chapter" autocomplete="off" maxlength="120" />
+
+                <div class="cz-panes">
+                  <div class="cz-write">
+                    <div
+                      class="cz-rich"
+                      id="czRich"
+                      contenteditable="true"
+                      role="textbox"
+                      aria-multiline="true"
+                      aria-label="Your writing"
+                      aria-describedby="czHelp"
+                      data-placeholder="Click here and start writing. Type / for headings, lists and more."
+                      spellcheck="true"
+                    ></div>
+                    <div class="wz-markdown-input cz-md-input" id="czMdInput" hidden>
+                      <div class="wz-markdown-overlay" id="czMdOverlay" aria-hidden="true"></div>
+                      <textarea class="wz-md" id="czMd" aria-label="Your writing in Markdown" aria-describedby="czHelp" placeholder="Click here and start typing. Markdown works: # heading, **bold**, - list" spellcheck="false"></textarea>
+                    </div>
+                  </div>
+                  <section class="cz-preview" id="czPreviewPane" aria-label="Markdown preview" hidden>
+                    <p class="cz-pane-label" aria-hidden="true">Preview</p>
+                    <div class="cz-rendered" id="czRendered"></div>
+                  </section>
+                </div>
+                <p class="sr-only" id="czHelp">Type a slash to insert headings, lists, quotes, images or a new chapter. Press Command or Control plus S to save.</p>
+              </div>
+            </div>
+
+            <div class="cz-dock">
+              <div class="cz-toolbar" id="czToolbar" role="toolbar" aria-label="Formatting"></div>
+            </div>
+            </div>
+            </div>
+          </div>
+      </section>
+
+      <section id="sync" class="sync-section" aria-labelledby="sync-title">
+        <div class="section-shell sync-inner">
+          <p class="eyebrow reveal">02 · Sync every device</p>
+          <h2 id="sync-title" class="reveal">One story.<br /><em>Every screen.</em></h2>
+          <p class="section-lead reveal">Ideas show up on the bus. Scenes come together at the desk. Edits happen on the couch.<span class="lead-more"> Writez keeps the same chapter open on all of them, so you never email yourself a draft again.</span></p>
+
+          <div class="sync-stage reveal" role="img" aria-label="A line typed on a phone travels to the web editor on a laptop, then to a tablet">
+            <svg class="sync-path" viewBox="0 0 980 200" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M120 170 C 260 10, 380 10, 490 80 S 760 10, 860 160" />
+              <circle r="6" opacity="0">
+                <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;0.5;0.5;1;1" keyTimes="0;0.24;0.42;0.53;0.71;1" path="M120 170 C 260 10, 380 10, 490 80 S 760 10, 860 160" />
+                <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;1;1;0;0" keyTimes="0;0.22;0.25;0.42;0.53;0.70;0.73;1" />
+              </circle>
+            </svg>
+            <div class="sync-device sync-phone" aria-hidden="true">
+              <div class="sync-screen">
+                <strong>The Quiet Hours</strong>
+                <span>At 5:42 a.m., the street <span class="sync-typed">belonged to no one.</span><span class="caret caret-thin"></span></span>
+              </div>
+            </div>
+            <div class="sync-device sync-laptop" aria-hidden="true">
+              <div class="sync-screen">
+                <strong>The Quiet Hours</strong>
+                <span>She opened the notebook. At 5:42 a.m., the street outside Mara’s window <span class="sync-land sync-land-2">belonged to no one.</span></span>
+                <small>Synced just now</small>
+              </div>
+              <div class="sync-laptop-base"></div>
+            </div>
+            <div class="sync-device sync-tablet" aria-hidden="true">
+              <div class="sync-screen">
+                <strong>The Quiet Hours</strong>
+                <span>At 5:42 a.m., the street outside Mara’s window <span class="sync-land sync-land-3">belonged to no one.</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sync-captions">
+            <p><strong>Phone.</strong> Catch the line before it’s gone.</p>
+            <p><strong>Web.</strong> Sit down and write the whole scene.</p>
+            <p><strong>Tablet.</strong> Read it back. Make it better.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="publish-section" id="publish" aria-labelledby="publish-title">
+        <div class="section-shell publish-grid">
+          <div class="publish-copy">
+            <p class="eyebrow reveal">03 · Publish and share</p>
+            <h2 id="publish-title" class="reveal">Finished a chapter?<br /><em>Let people read it.</em></h2>
+            <p class="section-lead reveal">Publish straight from your draft to a clean reading page on the web, then share one link anywhere. Readers just open it in their browser.</p>
+            <ol class="publish-steps reveal">
+              <li><span>1</span><div><strong>Pick the chapter that’s ready</strong><small>You decide what leaves the draft, and when.</small></div></li>
+              <li><span>2</span><div><strong>See exactly what readers will see</strong><small>Cover, title and your formatting, on a clean page.</small></div></li>
+              <li><span>3</span><div><strong>Share one link</strong><small>Post it anywhere. No app needed to read.</small></div></li>
+            </ol>
+            <button class="button button-dark" id="openPublishPreviewTwo" type="button">Preview my chapter as a web page</button>
+            <p class="publish-note" data-publish-note>Write something in the editor above, then preview it here. Nothing is published.</p>
+          </div>
+
+          <div class="public-page-wrap">
+            <div class="public-page-card" aria-label="Example published Writez chapter">
+              <div class="public-card-bar">
+                <span data-public-url>writez.com/read/the-quiet-hours</span>
+                <button type="button" id="fakeCopyLink" aria-live="polite">Copy link</button>
+              </div>
+              <article>
+                <p class="public-book" data-public-label>Sample chapter</p>
+                <h3 data-public-title>The Quiet Hours</h3>
+                <div class="public-meta"><span data-public-word-count>0 words</span><i></i><span>Updated just now</span></div>
+                <div class="public-excerpt" data-public-excerpt></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="roadmap-section" id="roadmap" aria-labelledby="roadmap-title">
+        <div class="roadmap-inner">
+          <p class="eyebrow reveal">What’s coming</p>
+          <h2 id="roadmap-title" class="reveal">Keep writing today.<br /><em>The web is coming.</em></h2>
+          <p class="section-lead reveal">Writez for Web isn’t live yet. Your stories don’t have to wait: keep them moving in the Writez app on Android.</p>
+          <a class="button button-primary button-large" href="https://play.google.com/store/apps/details?id=com.eco.writing" target="_blank" rel="noopener noreferrer">Get Writez Premium on Google Play<span class="sr-only"> (opens in a new tab)</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></a>
+          <ul class="roadmap-list reveal">
+            <li><strong>Write and edit in your browser</strong><em class="is-soon">Coming soon</em></li>
+            <li><strong>Real-time sync across web, mobile and tablet</strong><em class="is-soon">Coming soon</em></li>
+            <li><strong>Publish a chapter as a public web page</strong><em>In concept</em></li>
+            <li><strong>Share it with one link</strong><em>In concept</em></li>
+            <li><strong>Export your writing to other formats</strong><em>In concept</em></li>
+          </ul>
+        </div>
+      </section>
+      <section class="waitlist-section" id="waitlist" aria-labelledby="waitlist-title">
+        <div class="waitlist-inner">
+          <form class="waitlist-form" id="waitlistForm" novalidate>
+            <h2 id="waitlist-title">Get notified when Writez for Web opens.</h2>
+            <div class="field">
+              <label for="wlEmail">Email</label>
+              <input id="wlEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="wlEmailError" />
+              <span class="field-error" id="wlEmailError" hidden>Please enter a valid email.</span>
+            </div>
+            <div class="field">
+              <label for="wlNote">Anything you’d like Writez for Web to do? <span>(optional)</span></label>
+              <textarea id="wlNote" name="note" rows="4" maxlength="1000" placeholder="A feature you need, how you write today, what bugs you in other apps…"></textarea>
+            </div>
+            <div class="waitlist-trap" aria-hidden="true">
+              <label for="wlWebsite">Leave this empty</label>
+              <input id="wlWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <label class="waitlist-consent" for="wlConsent">
+              <input id="wlConsent" name="consent" type="checkbox" required aria-describedby="wlConsentError" />
+              <span>Email me when Writez for Web opens. I agree that my email and note are saved for this, as described in the <a href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
+            </label>
+            <span class="field-error" id="wlConsentError" hidden>Please tick the box so we can email you.</span>
+            <button class="button button-primary" type="submit" id="waitlistSubmit">Notify me</button>
+            <p class="waitlist-note">One email when it opens, no spam. Your writing in the editor is never sent. You can ask us to delete your sign-up anytime.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <a class="brand" href="#top">Writez<span aria-hidden="true">.</span></a>
+        <p>Write anywhere. Sync everywhere. Share with a link.</p>
+        <a class="footer-link" href="./privacy.html">Privacy Policy</a>
+        <span>Interactive concept · 2026</span>
+      </div>
+    </footer>
+
+    <dialog class="publish-dialog" id="publishDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-toolbar">
+        <div>
+          <span class="dialog-label">Published page preview</span>
+          <small>This is a demo. No public link has been created.</small>
+        </div>
+        <button class="dialog-close" id="closePublishPreview" type="button" aria-label="Close preview">×</button>
+      </div>
+      <div class="dialog-scroll">
+        <div class="dialog-cover">
+          <span data-dialog-label>Your book</span>
+          <div class="dialog-moon"></div>
+        </div>
+        <article class="dialog-article">
+          <p class="public-book" data-dialog-book>Your book</p>
+          <h2 id="dialogTitle" data-dialog-title>The Quiet Hours</h2>
+          <div class="public-meta"><span data-dialog-word-count>0 words</span><i></i><span>Updated just now</span></div>
+          <div class="dialog-content" data-dialog-content></div>
+          <div class="dialog-empty" data-dialog-empty hidden>
+            <p>Your page is empty for now. Write a few lines in the editor and they’ll appear here, formatted the way readers will see them.</p>
+            <a class="button button-primary" href="#write" data-dialog-write>Start writing</a>
+          </div>
+        </article>
+      </div>
+      <div class="dialog-footer">
+        <span data-dialog-url>writez.com/read/the-quiet-hours</span>
+        <button class="button button-small button-secondary" id="dialogCopyLink" type="button">Copy demo link</button>
+      </div>
+    </dialog>
+
+    <dialog class="cz-dialog" id="saveDialog" aria-labelledby="saveDialogTitle" aria-describedby="saveDialogDesc">
+      <form method="dialog">
+        <button class="cz-dialog-close" value="close" aria-label="Close">×</button>
+        <span class="cz-pill">Test draft · nothing was uploaded</span>
+        <h2 id="saveDialogTitle">Nice start! This was a test run.</h2>
+        <p id="saveDialogDesc">Your words stay in this browser tab only. The full Writez web app is coming soon, and it will save for real.</p>
+        <ul class="cz-benefits">
+          <li>
+            <span class="cz-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-15.5-6.2L3 8.5"/><path d="M3 3v5.5h5.5"/><path d="M3 12a9 9 0 0 0 15.5 6.2l2.5-2.7"/><path d="M21 21v-5.5h-5.5"/></svg></span>
+            <span><strong>Real-time sync with the mobile app</strong><small>Start on your laptop, keep going on your phone. Every word lands on both.</small></span>
+          </li>
+          <li>
+            <span class="cz-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
+            <span><strong>Export in a click</strong><small>Take your draft out in the format you need, whenever you need it.</small></span>
+          </li>
+          <li>
+            <span class="cz-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg></span>
+            <span><strong>Publish across platforms</strong><small>Send one draft to the places your readers are, without copy-pasting.</small></span>
+          </li>
+        </ul>
+        <div class="cz-dialog-actions">
+          <button class="cz-btn" value="close" autofocus>Keep writing</button>
+          <button class="cz-btn cz-btn-secondary" type="button" id="czDownload">Download my draft (.md)</button>
+        </div>
+        <a class="cz-dialog-link" href="#roadmap" id="czRoadmapLink">See what’s coming next →</a>
+      </form>
+    </dialog>
+
+    <dialog class="cz-dialog waitlist-dialog" id="waitlistThanks" aria-labelledby="waitlistThanksTitle" aria-describedby="waitlistThanksText">
+      <form method="dialog">
+        <button class="cz-dialog-close" value="close" aria-label="Close">×</button>
+        <span class="waitlist-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg></span>
+        <h2 id="waitlistThanksTitle">You’re on the list!</h2>
+        <p id="waitlistThanksText">We’ll send a quick email to <strong data-waitlist-email></strong> the moment Writez for Web is ready. Until then, happy writing!<span data-waitlist-note-thanks hidden> And thanks for your idea. We read every note, and yours helps us decide what to build next.</span></p>
+        <div class="cz-dialog-actions">
+          <button class="cz-btn" value="close" autofocus>Back to writing</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

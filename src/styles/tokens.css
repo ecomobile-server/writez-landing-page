@@ -1,0 +1,44 @@
+@import "../../writing-fonts/faces.css";
+
+:root {
+  /* Writez paper palette (Light mode) */
+  --bg: #fffcf8;
+  --bg-deep: #f8f1e6;
+  --surface: #ffffff;
+  --surface-2: #fff5e6;
+  --surface-3: #f3eadb;
+  --peach: #fbe9dd;
+  --peach-line: #ebcdbc;
+  --border: #e8dfd1;
+  --border-soft: #efe6d8;
+
+  --text: #171615;
+  --muted: #5c554b;
+  --muted-2: #6e675c;
+
+  --accent: #d06f4f;
+  --accent-dark: #a9482b;
+  --accent-text: #a9482b;
+  --accent-soft: rgba(208, 111, 79, 0.14);
+  --cta: #b4441f;        /* white text contrast 5.6:1 */
+  --cta-hover: #94361a;
+  --green: #8fbb9a;
+
+  /* Typography */
+  --serif: "Writez Merriweather", Merriweather, Georgia, "Times New Roman", serif;
+  --sans: "Writez Roboto", Roboto, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Writez JetBrains Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* Motion & layout */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-h: 80px;
+}
+
+@media (max-width: 1000px) {
+  :root { --header-h: 72px; }
+}
+
+@media (max-width: 760px) {
+  :root { --header-h: 64px; }
+}
