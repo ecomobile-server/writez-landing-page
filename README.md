@@ -5,7 +5,7 @@ Static HTML, CSS, and JavaScript with an interactive in-browser writing demo.
 ## Project structure
 
 ```
-.github/workflows/deploy.yml   # GitHub Pages auto-deploy on push to main
+.github/workflows/deploy.yml   # GitHub Pages auto-deploy on push to deploy
 docs/waitlist-apps-script.gs   # Reference Google Apps Script for the waitlist form (hosted on Google)
 public/                        # Copied as-is into dist/ (CNAME, privacy.html, privacy.css, favicon.svg, .nojekyll, font-licenses/)
 writing-fonts/                 # Self-hosted .woff2 fonts + faces.css
@@ -35,9 +35,10 @@ npm run preview
 
 ## Deploy to GitHub Pages
 
-1. Push the repository to GitHub on branch `main`.
+1. Push the repository to GitHub with branch `deploy` (the workflow triggers on pushes to `deploy`).
 2. Open **Settings → Pages** in your GitHub repository.
 3. Under **Build and deployment → Source**, choose **GitHub Actions**.
-4. Under **Custom domain**, enter `writez-web.ecomobile.vn` (matching `public/CNAME`) and point your DNS `CNAME` record for `writez-web.ecomobile.vn` to `<your-github-username>.github.io`.
+4. Open **Settings → Environments → github-pages** and allow branch `deploy` under **Deployment branches and tags** (GitHub only allows `main` by default).
+5. Under **Custom domain**, enter `writez-web.ecomobile.vn` (matching `public/CNAME`) and point your DNS `CNAME` record for `writez-web.ecomobile.vn` to `<your-github-username>.github.io`.
 
-Every push to `main` runs `.github/workflows/deploy.yml`, builds `dist/` with `npm run build` (`vite build --base=./`), and publishes it to GitHub Pages.
+Every push to `deploy` runs `.github/workflows/deploy.yml`, builds `dist/` with `npm run build` (`vite build --base=./`), and publishes it to GitHub Pages.
